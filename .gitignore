@@ -12,6 +12,7 @@
 *.out
 *.synctex
 *.toc
+build/
 
 ### Mac
 .DS_Store

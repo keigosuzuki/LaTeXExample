@@ -1,75 +1,44 @@
-# Thesis Template
-# 卒業論文・修士論文・博士論文テンプレート
+# Thesis Templates（卒業論文・修士論文・博士論文テンプレート）
 
-- 複数あるテンプレートの中から好きなものをコピーして自由に使ってください。
-- 基本的にpreamble.styは共通になっています。
-- 個人的に加えたいパッケージはコピーしたpreamble.styに適宜加えて使ってください。
+用途に合ったテンプレートディレクトリを丸ごとコピーして使用してください。
 
-## 各ディレクトリの内容
+## ディレクトリ構成
 
-### abstract_template
-論文の要約(A41枚表裏にまとめるなど)用
+| ディレクトリ | 用途 | クラス / 形式 |
+| :--- | :--- | :--- |
+| `thesis_ja/` | 標準 卒論・修論 | `ujreport` + `thesis_ja.sty`（片面・1段組み・分割コンパイル対応） |
+| `thesis_book/` | 博論・冊子形式 | `jsbook`（両面・1段組み・分割コンパイル対応） |
+| `thesis_short/` | 中間報告・枚数制限あり | `jsarticle`（片面・単一ファイル） |
+| `abstract/midterm_boxed/` | 中間報告 要約（枠付きヘッダ） | `jsarticle`（A4・2段組み） |
+| `abstract/midterm_simple/` | 中間報告 要約（シンプルヘッダ） | `jsarticle`（A4・2段組み） |
+| `abstract/final_defense/` | 修士論文要旨（本審査用・Key Words 付き） | `jsarticle`（A4・2段組み） |
+| `extras/` | 補助資料 | 表紙 `.docx`（`front_page/`）・発表文献作例（`publication_example.tex`） |
 
-- template_1
-    - 主に卒業論文中間報告用
-    - 文書スタイルはjsarticle
-    - 2段組み
+## 分割コンパイル構成（`thesis_ja/`・`thesis_book/`）
 
-- template_2
-    - 主に新領域の修士論文中間報告用
-    - 文書スタイルはjsarticle
-    - 2段組み
+```text
+thesis_ja/ (or thesis_book/)
+├── main/
+│   ├── .latexmkrc       # BIBINPUTS に親ディレクトリを設定
+│   ├── thesis.tex       # 親ファイル（\def\isparent{} を定義）
+│   ├── preamble.sty     # 共通プリアンブル（thesis_ja / geometry / \subbib）
+│   └── thesis_ja.sty    # （thesis_ja のみ）スタイルファイル
+├── chapter/
+│   ├── .latexmkrc       # $out_dir = 'build', BIBINPUTS / TEXINPUTS 設定
+│   ├── 00-abstract.tex
+│   ├── 01-introduction.tex
+│   └── ...              # 本文・付録の末尾に \subbib を配置
+├── fig/                 # 図版（\graphicspath{{../fig/}} で親・子共通参照）
+└── ref.bib              # 参考文献（\bibliography{ref} で親・子共通参照）
+```
 
-- template_3
-    - 主に新領域の修士論文本審査用
-    - 文書スタイルはjsarticle
-    - 2段組み
-
-### thesis_template
-
-- front_page
-    - 卒業論文中間報告と卒業論文の表紙(注意:拡張子は.docx)
-- publication_example
-    - 既発表文献リスト（publication.tex）の記述作例
-- template_1
-    - 標準的な学位論文フォーマット
-    - 主に卒業論文や修士論文用
-    - 文書スタイルはjreport
-    - 論文形式の片面刷り(oneside)
-    - 1段組み(onecolumn)
-- template_2
-    - 新しいフォーマット
-    - 主に博士論文用
-    - 文書スタイルはjsbook
-    - 基本は冊子形式の両面刷り
-    - 論文形式の片面刷りにしたい場合は\documentclassのオプションを変更
-        - twoside -> oneside
-        - report オプションを追加
-    - 1段組み(onecolumn)
-- template_3
-    - 枚数制限が厳しいとき用
-    - 主に卒業論文中間報告用
-    - 文書スタイルはjsarticle
-    - 論文形式の片面刷り(oneside)
-
-## thesisのtemplate_1と2のディレクトリ構成
-今のところこの構成がベストかと思っています。
-
-- template_1 or 2
-    - chapter
-        - 各章のtexファイル
-        - documuteによって個別コンパイルも可能
-    - fig
-        - 画像ファイルを入れる(拡張子は.pdf推奨)
-    - main
-        - preamble.sty
-            - \usepackageなど基本どのテンプレートも共通
-            - 適宜個人的に加えたいパッケージがあれば追加
-        - thesis.tex
-            - 論文本体
-            - chapterの中身を統合
+### ビルド方法
+- **全体ビルド**: `main/` で `latexmk thesis.tex`
+- **章単体ビルド**: `chapter/` で `latexmk 01-introduction.tex`（出力は `chapter/build/`）
+  - 各章ファイル単体でも `fig/` の図および `ref.bib` の引用が解決され、親ファイルと同一レイアウトでプレビューできます。
+  - 親ファイルから `\input` される際は `\isparent` により各章末の `\subbib` が自動で無効化され、論文末尾にのみ参考文献が出力されます。
 
 ## 注意
-- dvipdfmxは\documentclassのオプションで指定するのがオススメです。
-- preamble内では必ず hyperref -> color -> graphicx の順番で読み込んでください。
-- 余白調整にはgeometry.styを使ってください。(\geometryの中の値を変更してください。)
+- `dvipdfmx` は `\documentclass` のオプションで指定してください。
+- `preamble.sty` 内では `hyperref` -> `color` -> `graphicx` の順で読み込んでください。
+- 余白調整は `preamble.sty` 内の `\geometry{...}` で変更してください。

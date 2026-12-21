@@ -1,0 +1,89 @@
+\documentclass[12pt,a4paper,oneside,onecolumn,fleqn,dvipdfmx]{ujreport} % classはujreport固定
+
+\def\isparent{}
+
+\usepackage{preamble} % 適宜プリアンブルをpreamble.styに追加
+
+% 表紙
+\thesis{
+    {\large
+        東京大学大学院 \ 工学系研究科\\
+        電気系工学専攻\\
+    }
+    \vskip 2em
+    修士論文
+}
+
+\title{\LARGE
+    XXXXに関する研究
+}
+
+\professor{\large \ 
+    指導教員名 \ 教授
+}
+
+\date{\large
+    yyyy年mm月dd日提出
+}
+
+\author{\Large
+    \ 00-000000 \ 氏名
+}
+
+\begin{document}
+\maketitle
+
+\maegaki
+\input{../chapter/00-abstract}
+
+\maetsuke
+\tableofcontents
+\listoffigures
+\listoftables
+
+% 本文
+\hombun
+
+\input{../chapter/01-introduction}
+\input{../chapter/02-setup}
+\input{../chapter/03-modeling}
+
+%\part{理論}
+
+\input{../chapter/04-conventional}
+\input{../chapter/05-proposed}
+
+%\part{応用}
+
+\input{../chapter/06-simulation}
+\input{../chapter/07-experiment}
+\input{../chapter/08-conclusion}
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{謝辞}
+\input{../chapter/77-acknowledgments}
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{付録}
+\input{../chapter/88-appendix}
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliographystyle{IEEEtran}
+\begingroup
+\let\em\upshape
+\bibliography{ref}
+\endgroup
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{発表文献}
+\input{../chapter/99-publication}
+
+\newpage
+\printindex
+
+\end{document}
